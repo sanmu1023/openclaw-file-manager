@@ -30,3 +30,8 @@ htmlcov/
 .vscode/
 *.swp
 *.swo
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
