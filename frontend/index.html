@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web文件管理系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-folder-tree"></i> 文件管理器</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="showStatsModal()">
+                    <i class="fas fa-chart-pie"></i> 统计
+                </button>
+            </div>
+        </header>
+
+        <!-- 路径导航 -->
+        <nav class="breadcrumb">
+            <span>当前位置：</span>
+            <div id="path-nav"></div>
+        </nav>
+
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <button class="btn" onclick="goUp()">
+                <i class="fas fa-arrow-up"></i> 返回上级
+            </button>
+            <button class="btn" onclick="refreshFiles()">
+                <i class="fas fa-refresh"></i> 刷新
+            </button>
+            <select id="sort-select" onchange="changeSort()">
+                <option value="name">按名称排序</option>
+                <option value="size">按大小排序</option>
+                <option value="modified">按修改时间</option>
+            </select>
+            <select id="order-select" onchange="changeSort()">
+                <option value="asc">升序</option>
+                <option value="desc">降序</option>
+            </select>
+        </div>
+
+        <!-- 文件列表 -->
+        <div class="file-list-container">
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th class="col-icon"></th>
+                        <th class="col-name">名称</th>
+                        <th class="col-size">大小</th>
+                        <th class="col-time">修改时间</th>
+                        <th class="col-actions">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="file-list">
+                    <tr><td colspan="5" class="loading">加载中...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 状态栏 -->
+        <footer class="status-bar">
+            <span id="status-text">就绪</span>
+            <span id="file-count"></span>
+        </footer>
+    </div>
+
+    <!-- 操作模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">操作</h3>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计模态框 -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-pie"></i> 文件统计</h3>
+                <span class="modal-close" onclick="closeStatsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="stats-summary">
+                    <div class="stat-card">
+                        <i class="fas fa-file"></i>
+                        <div class="stat-value" id="stat-files">0</div>
+                        <div class="stat-label">文件数</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-folder"></i>
+                        <div class="stat-value" id="stat-dirs">0</div>
+                        <div class="stat-label">目录数</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hard-drive"></i>
+                        <div class="stat-value" id="stat-size">0 B</div>
+                        <div class="stat-label">总大小</div>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <div id="chart-size" class="chart-box"></div>
+                    <div id="chart-type" class="chart-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
